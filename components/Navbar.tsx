@@ -37,7 +37,13 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/#request-demo"
+            className="btn-tap rounded-full border border-[var(--color-line)] px-5 py-2.5 text-[14px] font-medium text-[var(--color-ink)]/80 hover:border-[var(--color-teal-deep)] hover:text-[var(--color-teal-deep)]"
+          >
+            Request a demo
+          </Link>
           <GooglePlayBadge className="!px-4 !py-2" />
         </div>
 
@@ -85,7 +91,14 @@ export default function Navbar() {
                   </Link>
                 </li>
               ))}
-              <li className="mt-2 px-2">
+              <li className="mt-2 flex flex-col gap-3 px-2">
+                <Link
+                  href="/#request-demo"
+                  onClick={() => setOpen(false)}
+                  className="btn-tap rounded-full border border-[var(--color-line)] px-4 py-3 text-center text-[15px] font-medium text-[var(--color-ink)]/80"
+                >
+                  Request a demo
+                </Link>
                 <GooglePlayBadge className="w-full justify-center" />
               </li>
             </ul>

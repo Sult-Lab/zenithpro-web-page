@@ -15,7 +15,7 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "About", href: "/#top" },
-      { label: "Request a demo", href: "/demo#request-demo" },
+      { label: "Request a demo", href: "/#request-demo" },
     ],
   },
   {
@@ -64,6 +64,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--color-line)] pt-6 text-[13px] text-[var(--color-ink)]/45 md:flex-row">
           <p>© 2026 ZenithPro. All rights reserved.</p>
+          <p>ZenithPro is pure software it never holds customer funds.</p>
         </div>
       </div>
     </footer>

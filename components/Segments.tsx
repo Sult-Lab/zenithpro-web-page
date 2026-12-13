@@ -1,74 +1,75 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-const SEGMENTS = [
-  {
-    label: "Retail & shops",
-    headline: "From Computer Village to your corner store",
-    detail:
-      "Variants, stock levels, and low-stock alerts that stay accurate whether you're behind a counter in Alaba or in a shop with one bar of signal.",
-  },
-  {
-    label: "Wholesale & distribution",
-    headline: "Bulk pricing and customer balances, sorted",
-    detail:
-      "Carton and bag unit types, running balances for buyers on account, and a sales report that breaks volume down by customer.",
-  },
-  {
-    label: "Food & beverage",
-    headline: "Recipes that actually deduct stock",
-    detail:
-      "Materials, recipes, and production orders — complete a batch and watch the raw materials come off, and finished stock go on, atomically.",
-  },
-  {
-    label: "Manufacturing & production",
-    headline: "From raw material to finished product",
-    detail:
-      "Define materials, build recipes, and run production orders that track every batch — paint, chemicals, FMCG, or anything else you produce.",
-  },
-  {
-    label: "Agriculture & poultry",
-    headline: "Production and sales, in one place",
-    detail:
-      "Track feed and material stock going in, finished output coming out, and sales going to customers or markets — all tied together.",
-  },
-  {
-    label: "Services",
-    headline: "Customers, debt, and repeat business",
-    detail:
-      "Track every client's history and balance. Know who's paid, who owes, and who's due for a follow-up — without a notebook.",
-  },
-  {
-    label: "Pharmacy & health stores",
-    headline: "Stock accuracy where it matters most",
-    detail:
-      "Expiry tracking, low-stock alerts, and barcode scanning at checkout — built for inventory you can't afford to get wrong.",
-  },
-  {
-    label: "Hardware & building materials",
-    headline: "Mixed units, handled without extra work",
-    detail:
-      "Sell by the piece, bag, metre, or carton — all in the same product catalog, with stock that stays accurate across every unit type.",
-  },
-];
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-const ALSO_FOR = [
-  "Supermarkets",
-  "Boutiques",
-  "Electronics shops",
-  "Salons & barbershops",
-  "Laundromats",
-  "Paint & chemical producers",
-  "Poultry farms",
-  "Provision stores",
-  "Restaurants & food vendors",
+const GROUPS = [
+  {
+    title: "Retail & shops",
+    blurb: "Barcode scanning, variants, low-stock alerts and a printed receipt on every sale.",
+    items: [
+      "Supermarkets", "Provision stores", "Mini-marts", "Boutiques & fashion stores",
+      "Shoe & bag stores", "Phone & accessories shops", "Electronics shops",
+      "Computer & gadget stores", "Cosmetics & beauty stores", "Pharmacies & chemists",
+      "Hardware & building materials", "Bookshops & stationery", "Auto parts & accessories",
+      "Furniture & home stores", "Baby & kids stores", "Gift & party shops",
+      "Sports & fitness stores", "Agro-input & farm supply shops",
+    ],
+  },
+  {
+    title: "Wholesale & distribution",
+    blurb: "Bulk units like cartons and bags, customer balances, and debt tracking for buyers on account.",
+    items: [
+      "Wholesalers", "Distributors & dealers", "Warehouses & depots", "Bulk market traders",
+      "Cash-and-carry stores", "Importers & traders", "Frozen food distributors",
+      "Beverage & water distributors", "Building-material suppliers", "Stockists & super-dealers",
+    ],
+  },
+  {
+    title: "Food & beverage",
+    blurb: "Sell by weight or volume, track ingredients, and turn recipes into finished stock.",
+    items: [
+      "Restaurants & canteens", "Fast-food outlets", "Bakeries & pastry shops",
+      "Cafés & coffee shops", "Bars & lounges", "Catering & event food",
+      "Foodstuff stores", "Grills, suya & BBQ spots", "Ice cream & smoothie bars",
+      "Frozen foods & cold rooms",
+    ],
+  },
+  {
+    title: "Production & manufacturing",
+    blurb: "Materials, recipes and production orders raw inputs go down, finished stock goes up.",
+    items: [
+      "Paint & chemical producers", "Soap & detergent makers", "Cosmetics & skincare brands",
+      "Pure water & drinks producers", "Bread & snack factories", "Packaged-food makers",
+      "Fashion & tailoring studios", "Furniture & woodwork", "Printing & branding presses",
+      "Plastic & packaging makers", "Candle, perfume & fragrance makers",
+      "Agro-processors (garri, flour, oil)", "Metal & fabrication workshops",
+    ],
+  },
+  {
+    title: "Agriculture & farming",
+    blurb: "Track feed and materials in, finished output out, and sales to customers and markets.",
+    items: [
+      "Poultry farms", "Fish farms", "Livestock & piggery", "Egg & produce sellers",
+      "Feed mills & feed stores", "Hatcheries", "Farm produce aggregators",
+      "Agro-processing units",
+    ],
+  },
+  {
+    title: "Service businesses",
+    blurb: "Sell services and products side by side, and keep every client's history and balance.",
+    items: [
+      "Laundry & dry cleaners", "Salons & barbershops", "Spas & massage studios",
+      "Tailors & fashion designers", "Auto mechanics & workshops", "Car wash & detailing",
+      "Phone & gadget repair", "Photo & video studios", "Cleaning companies",
+      "Event rentals & decor", "Printing & photocopy centres", "Cyber cafés & business centres",
+      "Gyms & fitness studios", "Tutorial & training centres",
+    ],
+  },
 ];
 
 export default function Segments() {
-  const [active, setActive] = useState(0);
-
   return (
     <section id="segments" className="container-px mx-auto max-w-7xl py-20 md:py-28">
       <div className="mx-auto max-w-2xl text-center">
@@ -76,58 +77,55 @@ export default function Segments() {
           Who it&apos;s for
         </p>
         <h2 className="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
-          One app, however your business runs
+          If you sell it, make it, or serve people ZenithPro fits
         </h2>
+        <p className="mt-4 text-[16px] leading-relaxed text-[var(--color-ink)]/65">
+          From a single provision store to a multi-branch distributor, from a
+          paint factory to a laundry here are the businesses already a
+          natural fit.
+        </p>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2">
-        {SEGMENTS.map((s, i) => (
-          <button
-            key={s.label}
-            onClick={() => setActive(i)}
-            className={`btn-tap rounded-full px-5 py-2.5 text-[14px] font-medium ${
-              active === i
-                ? "bg-[var(--color-teal-deep)] text-white"
-                : "bg-[var(--color-paper-raised)] text-[var(--color-ink)]/60 hover:text-[var(--color-teal-deep)]"
-            }`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="relative mx-auto mt-10 min-h-[240px] max-w-3xl">
-        <AnimatePresence>
+      <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {GROUPS.map((g, i) => (
           <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.23, 1, 0.32, 1] } }}
-            exit={{ opacity: 0, y: -6, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] } }}
-            className="absolute inset-x-0 rounded-3xl border border-[var(--color-line)] bg-[var(--color-paper-raised)] p-10 text-center md:p-14"
+            key={g.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: EASE_OUT }}
+            className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper-raised)] p-7"
           >
-            <h3 className="text-balance font-display text-2xl font-semibold text-[var(--color-ink)] md:text-[1.75rem]">
-              {SEGMENTS[active].headline}
+            <h3 className="font-display text-lg font-semibold text-[var(--color-ink)]">
+              {g.title}
             </h3>
-            <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-[var(--color-ink)]/65">
-              {SEGMENTS[active].detail}
+            <p className="mt-2 text-[14px] leading-relaxed text-[var(--color-ink)]/60">
+              {g.blurb}
             </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {g.items.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-[var(--color-teal-deep)]/[0.07] px-3 py-1.5 text-[13px] text-[var(--color-ink)]/75"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
           </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center">
-        <span className="font-mono text-[11px] uppercase tracking-wide text-[var(--color-muted)]">
-          Also a great fit for:
-        </span>
-        {ALSO_FOR.map((label) => (
-          <span
-            key={label}
-            className="rounded-full bg-[var(--color-teal-deep)]/[0.06] px-3 py-1 text-[13px] text-[var(--color-ink)]/65"
-          >
-            {label}
-          </span>
         ))}
       </div>
+
+      <p className="mt-10 text-center text-[15px] text-[var(--color-ink)]/60">
+        Don&apos;t see your business?{" "}
+        <a
+          href="#request-demo"
+          className="font-medium text-[var(--color-teal-deep)] underline underline-offset-2"
+        >
+          Tell us what you do
+        </a>{" "}
+        and we&apos;ll show you how it fits.
+      </p>
     </section>
   );
 }

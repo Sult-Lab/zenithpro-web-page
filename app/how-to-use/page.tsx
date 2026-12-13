@@ -120,7 +120,7 @@ export default function HowToUsePage() {
             your own data?
           </p>
           <a
-            href="/demo#request-demo"
+            href="/#request-demo"
             className="btn-tap mt-4 inline-flex rounded-full bg-[var(--color-teal-deep)] px-6 py-3 text-[14px] font-medium text-white hover:bg-[var(--color-teal-grad-a)]"
           >
             Request a demo
