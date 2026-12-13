@@ -5,18 +5,17 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      { label: "Sales & checkout", href: "#product" },
-      { label: "Inventory", href: "#product" },
-      { label: "Customers & debt", href: "#product" },
-      { label: "Reports", href: "#product" },
+      { label: "Features", href: "/#product" },
+      { label: "Who it's for", href: "/#segments" },
+      { label: "How to use", href: "/how-to-use" },
+      { label: "Demo", href: "/demo" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#top" },
-      { label: "Hackathon submission", href: "#top" },
-      { label: "Contact", href: "#top" },
+      { label: "About", href: "/#top" },
+      { label: "Request a demo", href: "/demo#request-demo" },
     ],
   },
   {
@@ -64,8 +63,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--color-line)] pt-6 text-[13px] text-[var(--color-ink)]/45 md:flex-row">
-          <p>© 2026 ZenithPro.</p>
-          <p>ZenithPro does not hold customer funds.</p>
+          <p>© 2026 ZenithPro. All rights reserved.</p>
         </div>
       </div>
     </footer>

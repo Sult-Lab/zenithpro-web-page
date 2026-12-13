@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import GooglePlayBadge from "./GooglePlayBadge";
 
 export default function CTASection() {
   return (
@@ -24,7 +25,7 @@ export default function CTASection() {
           transition={{ duration: 0.5 }}
           className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50"
         >
-          Built for the Nomba x DevCareer Hackathon 2026
+          From retail to production — one app
         </motion.p>
 
         <motion.h2
@@ -44,18 +45,12 @@ export default function CTASection() {
           transition={{ duration: 0.55, delay: 0.15 }}
           className="mt-9 flex flex-wrap items-center justify-center gap-4"
         >
+          <GooglePlayBadge />
           <a
-            id="waitlist"
-            href="#"
-            className="btn-tap rounded-full bg-[var(--color-gold)] px-8 py-3.5 text-[15px] font-medium text-[var(--color-teal-grad-b)] shadow-sm"
-          >
-            Get started free
-          </a>
-          <a
-            href="#product"
+            href="/demo#request-demo"
             className="btn-tap rounded-full border border-white/25 px-8 py-3.5 text-[15px] font-medium text-white hover:border-white/50"
           >
-            Explore the product
+            Request a demo
           </a>
         </motion.div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import GooglePlayBadge from "./GooglePlayBadge";
 
 export default function Hero() {
   return (
@@ -42,7 +43,7 @@ export default function Hero() {
             className="mt-6 max-w-md text-balance text-lg leading-relaxed text-[var(--color-ink)]/70"
           >
             ZenithPro keeps sales, stock, and customer debt moving whether
-            you&apos;re online or not — built for how business actually
+            you&apos;re online or not built for how business actually
             happens in Balogun, Computer Village, and every market in
             between.
           </motion.p>
@@ -53,17 +54,12 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
+            <GooglePlayBadge />
             <a
-              href="#waitlist"
-              className="btn-tap rounded-full bg-[var(--color-teal-deep)] px-7 py-3.5 text-[15px] font-medium text-[var(--color-paper)] shadow-sm hover:bg-[var(--color-teal-grad-a)]"
-            >
-              Get started free
-            </a>
-            <a
-              href="#offline"
+              href="/demo"
               className="btn-tap rounded-full border border-[var(--color-line)] px-7 py-3.5 text-[15px] font-medium text-[var(--color-ink)]/80 hover:border-[var(--color-teal-deep)] hover:text-[var(--color-teal-deep)]"
             >
-              See how offline sync works
+              Watch a demo
             </a>
           </motion.div>
 
@@ -73,9 +69,9 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px] uppercase tracking-[0.06em] text-[var(--color-muted)]"
           >
-            <span>Room + Supabase sync</span>
-            <span>Bank transfer native</span>
-            <span>Never holds your funds</span>
+            <span>Works offline</span>
+            <span>Built for Nigerian SMEs</span>
+            <span>Retail to production</span>
           </motion.div>
         </div>
 
