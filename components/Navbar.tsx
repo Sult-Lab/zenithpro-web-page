@@ -44,7 +44,7 @@ export default function Navbar() {
           >
             Request a demo
           </Link>
-          <GooglePlayBadge className="!px-4 !py-2" />
+          <GooglePlayBadge height={40} />
         </div>
 
         <button
@@ -99,7 +99,7 @@ export default function Navbar() {
                 >
                   Request a demo
                 </Link>
-                <GooglePlayBadge className="w-full justify-center" />
+                <GooglePlayBadge height={48} />
               </li>
             </ul>
           </motion.div>

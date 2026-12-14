@@ -45,7 +45,7 @@ export default function RequestDemoSection() {
           </ul>
           <div className="relative mt-9">
             <p className="mb-3 text-[13px] text-white/60">Or get the app directly</p>
-            <GooglePlayBadge variant="light" />
+            <GooglePlayBadge />
           </div>
         </motion.div>
 
