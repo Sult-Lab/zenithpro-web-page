@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — ZenithPro",
+  title: "Privacy Policy ZenithPro",
   description: "How ZenithPro collects, uses, and protects business and transaction data.",
 };
 
@@ -29,23 +29,15 @@ function Li({ children }: { children: React.ReactNode }) {
 export default function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy" updated="September 6, 2026">
-      <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper-raised)] p-5 text-[14px] leading-relaxed text-[var(--color-ink)]/65">
-        This is a general-purpose template provided for a pilot-stage
-        product and has not been reviewed by a lawyer. Given that
-        ZenithPro handles transaction and payment-adjacent data, have
-        this reviewed against the Nigeria Data Protection Act (NDPA
-        2023) before onboarding real merchants.
-      </div>
-
+  
       <section>
         <H2>1. What this policy covers</H2>
         <P>
           This Privacy Policy explains what data ZenithPro collects
-          through its Android application, web admin portal, and
-          terminal hardware, why we collect it, and how it is stored,
-          shared, and protected. It applies to registered businesses,
-          their staff, and, where relevant, their customers whose
-          transaction records are stored in the system.
+          through its Android application, why we collect it, and how
+          it is stored, shared, and protected. It applies to registered
+          businesses, their staff, and, where relevant, their customers
+          whose transaction records are stored in the system.
         </P>
       </section>
 
@@ -54,7 +46,7 @@ export default function PrivacyPage() {
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <Li><strong>Business & staff data:</strong> business name, address, phone, staff names, roles, login credentials, and branch assignments.</Li>
           <Li><strong>Transaction data:</strong> sales, sale items, payment method, amounts, customer debt records, and expense entries recorded through the app.</Li>
-          <Li><strong>Payment metadata:</strong> virtual account references and webhook confirmations from Nomba. ZenithPro receives confirmation that a payment occurred, not access to the underlying bank account or card details.</Li>
+          <Li><strong>Payment metadata:</strong> confirmations from our payment processor that a transfer or card payment occurred. ZenithPro receives confirmation that a payment happened, not access to the underlying bank account or card details.</Li>
           <Li><strong>Device & usage data:</strong> device identifiers, crash reports, and app analytics collected via Firebase Crashlytics and Analytics, used to diagnose issues and improve reliability.</Li>
           <Li><strong>Customer records entered by merchants:</strong> names, phone numbers, and purchase history that a business chooses to record for its own customers.</Li>
         </ul>
@@ -64,8 +56,8 @@ export default function PrivacyPage() {
         <H2>3. How we use this data</H2>
         <P>We use the data described above to:</P>
         <ul className="mt-2 list-disc space-y-2 pl-5">
-          <Li>Operate core features — sales processing, inventory, debt tracking, and reporting;</Li>
-          <Li>Reconcile payments confirmed through Nomba&apos;s webhook notifications;</Li>
+          <Li>Operate core features sales processing, inventory, debt tracking, and reporting;</Li>
+          <Li>Reconcile payments confirmed through our payment processor&apos;s notifications;</Li>
           <Li>Send push notifications for payment confirmations, low stock, and sync status;</Li>
           <Li>Diagnose crashes and improve app stability and performance;</Li>
           <Li>Meet legal, tax, or regulatory obligations where applicable.</Li>
@@ -76,12 +68,12 @@ export default function PrivacyPage() {
         <H2>4. Where data lives, including offline</H2>
         <P>
           ZenithPro is offline-first: records are written to a local
-          database on the terminal first, so the app keeps working
+          database on your device first, so the app keeps working
           without a connection. This means transaction data may exist
-          on the physical device before it syncs to our servers.
-          Terminals should be kept reasonably secure, since locally
-          stored data is only as protected as the device itself until
-          it syncs. Once synced, data is stored on our backend
+          on the physical device before it syncs to our servers. Your
+          device should be kept reasonably secure, since locally stored
+          data is only as protected as the device itself until it
+          syncs. Once synced, data is stored on our backend
           infrastructure (Supabase, hosted on its underlying cloud
           provider) with access controls scoped per business.
         </P>
@@ -94,7 +86,7 @@ export default function PrivacyPage() {
           with service providers necessary to run ZenithPro:
         </P>
         <ul className="mt-2 list-disc space-y-2 pl-5">
-          <Li><strong>Nomba</strong> — to process payments and provision virtual accounts. ZenithPro never holds the underlying funds.</Li>
+          <Li><strong>Our payment processor</strong> — to process card and bank transfer payments. ZenithPro never holds the underlying funds.</Li>
           <Li><strong>Supabase</strong> — our database, authentication, and backend infrastructure provider.</Li>
           <Li><strong>Firebase (Google)</strong> — crash reporting, analytics, and push notification delivery.</Li>
         </ul>

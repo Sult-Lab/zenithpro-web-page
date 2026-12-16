@@ -92,3 +92,12 @@ body {
     transform: scale(1.015);
   }
 }
+
+/* Horizontal chip rows (demo tabs) scroll on mobile without a visible bar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

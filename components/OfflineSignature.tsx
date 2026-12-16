@@ -29,12 +29,14 @@ export default function OfflineSignature() {
     >
       <div className="container-px mx-auto grid max-w-7xl gap-14 md:grid-cols-2 md:items-center">
         <div>
+          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--color-gold-dark)]">
+            The part everyone else gets wrong
+          </p>
           <h2 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-[var(--color-ink)] md:text-4xl">
             Built for one bar of signal.
           </h2>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-[var(--color-ink)]/70">
-            Most business apps assume a steady connection. ZenithPro
-            assumes the opposite.
+            Most business apps assume a steady connection. ZenithPro assumes the opposite. Your records live on the device first, and syncing is a bonus never a blocker. When the network drops, you keep working.
           </p>
 
           <div className="mt-10 space-y-6">
@@ -68,7 +70,7 @@ export default function OfflineSignature() {
           </div>
         </div>
 
-        <SyncVisual />
+        {/* <SyncVisual /> */}
       </div>
     </section>
   );
@@ -103,6 +105,15 @@ function SyncVisual() {
           </div>
         ))}
       </div>
+
+      <motion.div
+        animate={{ opacity: [0.4, 1, 0.4] }}
+        transition={{ duration: 2.2, repeat: Infinity }}
+        className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-[var(--color-teal-deep)]"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-teal-deep)]" />
+        Draining queue…
+      </motion.div>
     </motion.div>
   );
 }

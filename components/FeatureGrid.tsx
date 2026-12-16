@@ -11,6 +11,16 @@ const FEATURES = [
     ),
   },
   {
+    title: "Receipt printing",
+    desc: "A clean receipt prints from the terminal the moment a sale completes no handwriting, no disputes over what was sold.",
+    icon: <path d="M8 10V4H20V10M8 20H5V11H23V20H20M8 16H20V24H8V16Z" />,
+  },
+  {
+    title: "Barcode scanning",
+    desc: "Scan products at checkout and when adding stock no typing, no searching, fewer mistakes at the counter.",
+    icon: <path d="M4 6V22M7 6V22M11 6V22M14 6V22M19 6V22M22 6V22M25 6V22" />,
+  },
+  {
     title: "Inventory & stock",
     desc: "Products with variants, live stock levels, and low-stock alerts that sync the moment you're back online.",
     icon: <path d="M4 8L14 3L24 8V20L14 25L4 20V8ZM4 8L14 13L24 8M14 13V25" />,
@@ -23,19 +33,37 @@ const FEATURES = [
     ),
   },
   {
+    title: "Materials & recipes",
+    desc: "Track raw materials with their own stock levels, and define exactly how much of each goes into every product.",
+    icon: <path d="M11 4H17M12 4V11L6 22C5.5 23 6.2 24 7.3 24H20.7C21.8 24 22.5 23 22 22L16 11V4M9 17H19" />,
+  },
+  {
+    title: "Production orders",
+    desc: "Start a batch, deduct materials automatically, and add the finished goods to stock when it completes.",
+    icon: <path d="M4 24V12L11 16V12L18 16V8H24V24H4Z" />,
+  },
+  {
     title: "Expenses",
     desc: "Log spend by category, filter by date or amount, and see where the money's actually going.",
     icon: <path d="M4 14H24M4 14C4 8.48 8.48 4 14 4C19.52 4 24 8.48 24 14M4 14C4 19.52 8.48 24 14 24C19.52 24 24 19.52 24 14M14 8V20" />,
   },
   {
-    title: "Materials & production",
-    desc: "Recipes, material movements, and production orders that deduct stock atomically the moment a batch completes.",
-    icon: <path d="M6 24V12L14 4L22 12V24H17V17H11V24H6Z" />,
-  },
-  {
     title: "Reports & insights",
     desc: "Sales summaries, profit vs. expenses, and customer overviews read the business, not just the receipts.",
     icon: <path d="M5 24V14M12 24V8M19 24V17M26 24V4" />,
+  },
+];
+
+const COMING_SOON = [
+  {
+    title: "Supplier & purchasing",
+    desc: "Track suppliers, log what you owe them, and bring stock in against a purchase order.",
+    icon: <path d="M4 10H24V24H4V10ZM4 10L8 4H20L24 10M14 14V20M11 17H17" />,
+  },
+  {
+    title: "Professional invoices",
+    desc: "Generate and share proper invoices for customers who need one not just a till receipt.",
+    icon: <path d="M8 4H20V24L16 21L14 24L12 21L8 24V4ZM11 10H17M11 14H17" />,
   },
 ];
 
@@ -74,6 +102,32 @@ export default function FeatureGrid() {
             </p>
           </motion.div>
         ))}
+      </div>
+
+      <div className="mt-14">
+        <p className="text-center font-mono text-[11px] uppercase tracking-wide text-[var(--color-muted)]">
+          Coming next
+        </p>
+        <div className="mx-auto mt-6 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
+          {COMING_SOON.map((f) => (
+            <div
+              key={f.title}
+              className="rounded-2xl border border-dashed border-[var(--color-line)] bg-transparent p-6"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-ink)]/[0.05] text-[var(--color-ink)]/40">
+                <svg width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  {f.icon}
+                </svg>
+              </div>
+              <h3 className="mt-4 font-display text-base font-semibold text-[var(--color-ink)]/80">
+                {f.title}
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-ink)]/55">
+                {f.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

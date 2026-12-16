@@ -1,10 +1,10 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import FeatureGrid from "@/components/FeatureGrid";
+import Segments from "@/components/Segments";
 import OfflineSignature from "@/components/OfflineSignature";
 import Payments from "@/components/Payments";
-import Segments from "@/components/Segments";
-import CTASection from "@/components/CTASection";
+import RequestDemoSection from "@/components/RequestDemoSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -13,10 +13,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       <FeatureGrid />
+      <Segments />
       <OfflineSignature />
       <Payments />
-      <Segments />
-      <CTASection />
+      <RequestDemoSection />
       <Footer />
     </main>
   );
