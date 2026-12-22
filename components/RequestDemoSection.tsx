@@ -15,7 +15,7 @@ const POINTS = [
 export default function RequestDemoSection() {
   return (
     <section id="request-demo" className="container-px mx-auto max-w-7xl py-20 md:py-28">
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

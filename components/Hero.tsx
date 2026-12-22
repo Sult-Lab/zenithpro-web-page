@@ -16,8 +16,8 @@ export default function Hero() {
         style={{ background: "radial-gradient(circle, var(--color-teal-grad-a), transparent 70%)" }}
       />
 
-      <div className="container-px relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-        <div>
+      <div className="container-px relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+        <div className="min-w-0">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,7 +81,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
-          className="relative w-full"
+          className="relative w-full min-w-0"
         >
           <DemoPlayer />
         </motion.div>

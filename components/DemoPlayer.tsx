@@ -12,7 +12,7 @@ export default function DemoPlayer({ className = "" }: { className?: string }) {
   const demo = DEMOS[active];
 
   return (
-    <div className={className}>
+    <div className={`min-w-0 max-w-full `}>
       <div
         className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[var(--color-line)] shadow-[0_30px_60px_-24px_rgba(11,79,74,0.3)]"
         style={{
